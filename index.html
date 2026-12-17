@@ -80,6 +80,35 @@
   }
   @media(max-width: 1024px) { .side-photo { display: none; } }
 
+    /* УГЛОВЫЕ МИНИ-ФОТО НА СТАРТОВОЙ (видны и на мобильных) */
+  .hero-corner-photo {
+    position: absolute;
+    width: clamp(72px, 11vw, 140px);
+    height: clamp(96px, 15vw, 180px);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+    z-index: 3;
+    opacity: 0.92;
+    pointer-events: none;
+  }
+  .hero-corner-photo img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: grayscale(0.6) brightness(0.85) contrast(1.06);
+  }
+  .hero-corner-photo.tl { top: 18px; left: 18px; transform: rotate(-3deg); }
+  .hero-corner-photo.tr { top: 18px; right: 18px; transform: rotate(3deg); }
+  .hero-corner-photo.bl { bottom: 110px; left: 18px; transform: rotate(3deg); }
+  .hero-corner-photo.br { bottom: 110px; right: 18px; transform: rotate(-3deg); }
+  @media(max-width: 560px) {
+    .hero-corner-photo { width: 66px; height: 88px; border-radius: 8px; }
+    .hero-corner-photo.tl { top: 12px; left: 12px; }
+    .hero-corner-photo.tr { top: 12px; right: 12px; }
+    .hero-corner-photo.bl { bottom: 92px; left: 12px; }
+    .hero-corner-photo.br { bottom: 92px; right: 12px; }
+  }
+  
   .slide-container { position: relative; width: 100%; height: 100vh; height: 100dvh; z-index: 2; }
   
   .slide {
@@ -423,6 +452,11 @@
 <div class="slide-container" id="slideContainer">
   <!-- СЛАЙД 1 -->
   <section class="slide hero active">
+     <!-- Угловые мини-фото (дубли photo2 и photo3), видны и на мобильных -->
+    <div class="hero-corner-photo tl"><img src="photo2.jpg" alt="Фото 1"></div>
+    <div class="hero-corner-photo tr"><img src="photo3.jpg" alt="Фото 2"></div>
+    <div class="hero-corner-photo bl"><img src="photo2.jpg" alt="Фото 3"></div>
+    <div class="hero-corner-photo br"><img src="photo3.jpg" alt="Фото 4"></div>
     <div class="content">
       <div class="monogram"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
   <path d="M32 56C32 56 9 42 9 25.5 9 15 17 8 25.5 8c4.3 0 7.6 2 9.5 4.8 1.9-2.8 5.2-4.8 9.5-4.8C53 8 61 15 61 25.5 61 42 38 56 32 56z"/>
