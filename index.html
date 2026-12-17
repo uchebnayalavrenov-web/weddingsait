@@ -1061,33 +1061,13 @@
       const burstX = r.left + r.width/2;
       const burstY = r.top + r.height/2;
       spawnComicExplosion(burstX, burstY);
-          slideContainer.classList.add('shake-effect');
+      slideContainer.classList.add('shake-effect');
       setTimeout(() => {
         document.querySelector('#slide-confirm .content').classList.add('exploded');
         if(photoLeft) photoLeft.classList.add('exploded');
         if(photoRight) photoRight.classList.add('exploded');
         document.querySelector('.nav-controls').style.opacity = '0';
         document.querySelector('.nav-controls').style.transition = 'opacity 0.3s';
-
-        // Ускоряем пыль на время взрыва
-        dustParticles.forEach(p => {
-          p._origSpeedX = p.speedX;
-          p._origSpeedY = p.speedY;
-          p.speedX *= 10;
-          p.speedY *= 10;
-        });
-
-        // Возвращаем обычную скорость через 1.5 сек
-        setTimeout(() => {
-          dustParticles.forEach(p => {
-            if (p._origSpeedX !== undefined) {
-              p.speedX = p._origSpeedX;
-              p.speedY = p._origSpeedY;
-              delete p._origSpeedX;
-              delete p._origSpeedY;
-            }
-          });
-        }, 1500);
       }, 200);
       setTimeout(() => {
         isAnketaUnlocked = true;
